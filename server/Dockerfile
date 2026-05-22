@@ -1,6 +1,9 @@
 # ── Stage 1: Build ────────────────────────────────────────────────────────────
 FROM node:20-alpine AS builder
 
+# Install build dependencies for better-sqlite3 (native module)
+RUN apk add --no-cache python3 make g++
+
 WORKDIR /app
 
 # Copy shared types first (workspace dependency)
