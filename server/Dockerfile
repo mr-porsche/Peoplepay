@@ -18,7 +18,7 @@ WORKDIR /app/server
 RUN npm ci
 
 #Copy source
-COPY server/src ./src/
+COPY server/ ./
 COPY server/tsconfig.json ./
 
 # Build
@@ -30,7 +30,7 @@ FROM node:20-alpine AS production
 WORKDIR /app
 
 # Security: run as non-root user
-RUN addgroup -S peoplepay && adduser -S peoplepay -G peoplepay
+RUN addgroup -S peoplepay && adduser -S -G peoplepay peoplepay
 
 # Copy shared
 COPY --from=builder /app/shared ./shared/

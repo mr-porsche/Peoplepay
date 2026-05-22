@@ -5,7 +5,10 @@ WORKDIR /app
 
 # Copy shared types
 COPY shared/package.json ./shared/
-COPY shared/src           ./shared/src/
+COPY shared/src ./shared/src/
+
+# Copy root workspace manifests
+COPY package.json package-lock.json ./
 
 # Copy client
 COPY client/package*.json ./client/
